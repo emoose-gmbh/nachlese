@@ -483,8 +483,8 @@ function fullTextRow(it, body, auto) {
       row.remove();
     }, () => {
       row.textContent = '';
-      row.append(el('span', { text: 'Mehr Text gibt es hier nicht (vielleicht hinter einer Bezahlschranke).' }),
-        el('a', { href: it.link, target: '_blank', rel: 'noopener noreferrer', text: 'Original öffnen' }));
+      row.append(el('span', { text: 'Den ganzen Artikel kann ich hier nicht anzeigen – lies ihn auf der Website weiter.' }),
+        el('a', { href: it.link, target: '_blank', rel: 'noopener noreferrer', text: 'Weiterlesen ↗' }));
     });
   };
   if (auto) start();
