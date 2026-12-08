@@ -320,8 +320,8 @@ const Backend = (() => {
     return handlers[type](data);
   }
 
-  async function fulltext(url) {
-    return fn('fulltext', { url });
+  async function fulltext(url, title) {
+    return fn('fulltext', { url, title });
   }
 
   // ---------- Start ----------

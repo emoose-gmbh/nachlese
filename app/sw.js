@@ -1,5 +1,5 @@
 // Nachlese – Service Worker: hält die App selbst offline bereit. Die Artikel liegen in IndexedDB (backend.js).
-const VERSION = 'nachlese-1';
+const VERSION = 'nachlese-2';
 const SHELL = ['./', 'index.html', 'reader.css', 'app.css', 'config.js', 'shared.js', 'backend.js', 'reader.js', 'app.js',
   'manifest.webmanifest', 'icons/icon32.png', 'icons/icon128.png', 'icons/icon192.png'];
 

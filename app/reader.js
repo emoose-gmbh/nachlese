@@ -465,7 +465,7 @@ function decodeBuf(buf, contentType) {
 function loadFull(it) {
   if (fullCache.has(it._k)) return fullCache.get(it._k);
   const job = (async () => {
-    const r = await Backend.fulltext(it.link);
+    const r = await Backend.fulltext(it.link, it.title);
     if (!r || !r.html || plain(r.html).length < plain(it.content).length + 150) throw new Error('kein längerer Text');
     return { html: r.html, url: r.url || it.link };
   })();
