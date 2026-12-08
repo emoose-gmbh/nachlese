@@ -133,8 +133,20 @@ window.addEventListener('online', syncOnline);
 window.addEventListener('offline', () => { syncOnline(); toast('Du bist offline. Bereits geladene Artikel kannst du weiterlesen.'); });
 syncOnline();
 
+$('#app-version').textContent = 'App-Version ' + NL_VERSION;
+
 if ('serviceWorker' in navigator && location.protocol === 'https:') {
-  navigator.serviceWorker.register('sw.js').catch(e => console.warn('Service Worker:', e));
+  // Gibt es eine neue Version, lädt die App sich einmal selbst neu, damit sie sofort gilt.
+  const hadController = !!navigator.serviceWorker.controller;
+  let reloaded = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (!hadController || reloaded) return;
+    reloaded = true;
+    location.reload();
+  });
+  navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(reg => {
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') reg.update().catch(() => {}); });
+  }).catch(e => console.warn('Service Worker:', e));
 }
 
 // ---------- Aufklappmenüs auf dem Handy ----------

@@ -1,10 +1,10 @@
 // Nachlese – Service Worker: hält die App selbst offline bereit. Die Artikel liegen in IndexedDB (backend.js).
-const VERSION = 'nachlese-6';
+const VERSION = 'nachlese-7'; // bei jeder Änderung an der App hochzählen, ebenso NL_VERSION in config.js
 const SHELL = ['./', 'index.html', 'reader.css', 'app.css', 'config.js', 'shared.js', 'backend.js', 'reader.js', 'app.js',
   'manifest.webmanifest', 'icons/icon32.png', 'icons/icon128.png', 'icons/icon192.png'];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== VERSION).map(k => caches.delete(k))))
@@ -17,7 +17,8 @@ self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET' || url.origin !== location.origin) return;
   e.respondWith((async () => {
     try {
-      const res = await fetch(e.request);
+      // no-cache: beim Server nachfragen, ob es eine neuere Datei gibt, statt eine alte aus dem Browser-Speicher zu nehmen.
+      const res = await fetch(e.request.url, { cache: 'no-cache', credentials: 'same-origin' });
       if (res.ok) { const c = await caches.open(VERSION); c.put(e.request, res.clone()); }
       return res;
     } catch {
