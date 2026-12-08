@@ -767,7 +767,22 @@ entries.addEventListener('scroll', () => {
     scrollRaf = 0;
     const top = entries.scrollTop;
     if (entries.scrollHeight - top - entries.clientHeight < 1800) renderMore();
-    if (state.prefs.mode !== 'expanded' || !state.list.length) return;
+    if (!state.list.length) return;
+    if (state.prefs.mode !== 'expanded') {
+      // Kacheln und Liste: alles, was oben ganz aus dem Bild gescrollt ist, gilt als gelesen.
+      if (!state.settings.markOnScroll) return;
+      const edge = entries.getBoundingClientRect().top;
+      const toMark = [];
+      for (let i = 0; i < state.rendered; i++) {
+        const it = state.list[i];
+        const r = state.els.get(it._k)?.getBoundingClientRect();
+        if (!r) continue;
+        if (r.top >= edge) break;
+        if (r.bottom <= edge && !it.read && !state.keepUnread.has(it._k)) toMark.push(it);
+      }
+      if (toMark.length) setFlags(toMark, { read: true });
+      return;
+    }
     let idx = -1;
     for (let i = 0; i < state.rendered; i++) {
       const e = state.els.get(state.list[i]._k);
