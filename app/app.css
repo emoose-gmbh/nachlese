@@ -1,0 +1,97 @@
+/* Nachlese – Ergänzungen der Web-App: Anmeldung, Handy-Layout, Schublade, sichere Ränder. */
+
+.ext-only { display: none !important; }
+#btn-menu { display: none; }
+.scrim { display: none; }
+body { overscroll-behavior: none; }
+
+/* Startbild, bis die Daten da sind */
+.boot { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; background: var(--bg); }
+.boot[hidden] { display: none; }
+.boot img { width: 72px; height: 72px; border-radius: 18px; animation: pulse 1.4s ease-in-out infinite; }
+@keyframes pulse { 50% { opacity: .55; transform: scale(.96); } }
+
+/* Anmeldung */
+.login { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; padding: 24px; background:
+  radial-gradient(1200px 500px at 50% -10%, var(--accent-soft), transparent 70%), var(--bg); overflow-y: auto; }
+.login[hidden] { display: none; }
+body.logged-out > nav, body.logged-out > main { visibility: hidden; }
+.login-card { width: min(400px, 100%); display: flex; flex-direction: column; gap: 0; text-align: center; }
+.login-logo { width: 64px; height: 64px; border-radius: 16px; margin: 0 auto 18px; box-shadow: 0 8px 24px rgba(41, 98, 200, .28); }
+.login h1 { margin: 0; font-size: 28px; letter-spacing: -.02em; }
+.login-sub { margin: 8px 0 28px; color: var(--text-2); font-size: 15px; }
+.login label { display: block; text-align: left; font-size: 13px; font-weight: 500; color: var(--text-2); margin-bottom: 6px; }
+.login input { width: 100%; height: 48px; padding: 0 14px; font-size: 17px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); outline: 0; }
+.login input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+#login-code { letter-spacing: .3em; text-align: center; font-variant-numeric: tabular-nums; }
+.login button.big { width: 100%; height: 48px; margin-top: 12px; border-radius: 12px; font-size: 16px; }
+.login button.ghost { margin-top: 8px; }
+.login-note, .login-sent { font-size: 13px; color: var(--text-2); margin: 14px 0 0; line-height: 1.5; }
+.login-sent { margin: 0 0 18px; font-size: 14px; }
+.login .status { min-height: 20px; margin-top: 12px; }
+
+/* Offline-Hinweis */
+body.offline #btn-refresh { opacity: .4; }
+
+/* ---------- Handy ---------- */
+@media (max-width: 760px) {
+  body { font-size: 15px; }
+  #btn-menu { display: inline-grid; }
+  #btn-sidebar { display: none; }
+  .icon { width: 42px; height: 42px; }
+
+  /* Seitenleiste als Schublade */
+  .sidebar, body.no-sidebar .sidebar {
+    display: flex; position: fixed; top: 0; bottom: 0; left: 0; z-index: 60; width: min(300px, 84vw);
+    transform: translateX(-102%); transition: transform .22s ease; box-shadow: none;
+    padding-top: calc(14px + env(safe-area-inset-top)); padding-bottom: calc(10px + env(safe-area-inset-bottom));
+  }
+  body.drawer-open .sidebar { transform: none; box-shadow: 10px 0 40px rgba(0,0,0,.2); }
+  .scrim { display: block; position: fixed; inset: 0; z-index: 55; background: rgba(0,0,0,.3); opacity: 0; pointer-events: none; transition: opacity .2s; }
+  body.drawer-open .scrim { opacity: 1; pointer-events: auto; }
+  .nav-main li, #subs .row { height: 44px; font-size: 15px; }
+
+  /* Kopfzeile */
+  main { min-width: 0; }
+  .bar { padding-top: calc(8px + env(safe-area-inset-top)) !important; gap: 4px; flex-wrap: wrap; }
+  .bar .titles { flex: 1; min-width: 0; }
+  #view-title { font-size: 18px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .search { width: 42px !important; padding: 0 !important; justify-content: center; }
+  .search input { position: absolute; opacity: 0; width: 0; }
+  .search kbd { display: none; }
+  .search:focus-within { position: absolute; left: 8px; right: 8px; width: auto !important; z-index: 5; padding: 0 12px !important; background: var(--bg); }
+  .search:focus-within input { position: static; opacity: 1; width: 100%; }
+  .subbar { overflow-x: auto; scrollbar-width: none; gap: 2px; }
+  .subbar::-webkit-scrollbar { display: none; }
+  .subbar .grow { min-width: 4px; }
+  #btn-sort { display: none; }
+
+  /* Artikel */
+  .cards .items { grid-template-columns: 1fr; gap: 14px; padding: 14px 12px 0; }
+  .card .star-btn { opacity: 1; }
+  #entries { padding-bottom: env(safe-area-inset-bottom); }
+  .list .l-src { width: 90px; }
+
+  /* Lesefenster bildschirmfüllend */
+  .panel-sheet { width: 100%; box-shadow: none; animation: slideup .2s ease-out; }
+  .panel-bar { padding: calc(6px + env(safe-area-inset-top)) 8px 6px; }
+  .panel-content { padding: 22px 18px calc(60px + env(safe-area-inset-bottom)); }
+  .panel-content .e-title { font-size: 24px; }
+  .e-body { font-size: 17px; }
+
+  /* Menüs und Fenster */
+  .menu-body { max-width: calc(100vw - 16px); }
+  .menu-body button, .menu-body a { min-height: 42px; }
+  dialog { width: 100vw !important; max-width: 100vw !important; max-height: 100dvh; margin: auto 0 0; border-radius: 18px 18px 0 0 !important; padding-bottom: calc(18px + env(safe-area-inset-bottom)) !important; }
+  dialog input, dialog select { font-size: 16px; } /* verhindert das Hineinzoomen auf dem iPhone */
+  table.manage { font-size: 13px; }
+  table.manage th:nth-child(3), table.manage td:nth-child(3) { display: none; }
+  .keys { grid-template-columns: 1fr; }
+  #toast { bottom: calc(16px + env(safe-area-inset-bottom)); max-width: calc(100vw - 24px); }
+}
+@keyframes slideup { from { transform: translateY(24px); opacity: 0; } }
+
+/* Kein Tastatur-Menü auf reinen Touch-Geräten */
+@media (hover: none) {
+  #btn-help { display: none; }
+}
