@@ -64,7 +64,7 @@ async function storeItems(feedId: string, p: ParsedFeed) {
     });
   }
   if (!rows.length) return;
-  const { error } = await db.from('items').upsert(rows, { onConflict: 'feed_id,guid', ignoreDuplicates: true });
+  const { error } = await db.rpc('upsert_items', { p: rows });
   if (error) throw new Error('Speichern fehlgeschlagen: ' + error.message);
 }
 

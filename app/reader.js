@@ -1248,6 +1248,7 @@ Backend.onChange((changes, area) => {
         seen.add(k);
         const ex = state.items.get(k);
         if (ex) {
+          if (ex.content !== it.content || ex.title !== it.title) { ex.content = it.content; ex.title = it.title; ex.link = it.link; ex.author = it.author; ex._s = null; fullCache.delete(ex._k); }
           if (ex.read !== it.read || ex.starred !== it.starred) { ex.read = it.read; ex.starred = it.starred; syncEntry(ex); }
         } else {
           it._k = k;

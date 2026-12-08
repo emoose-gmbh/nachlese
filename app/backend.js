@@ -177,7 +177,9 @@ const Backend = (() => {
       if (p) Object.assign(it, p);
       const ex = byId.get(it.id);
       if (ex) {
-        if (ex.read !== it.read || ex.starred !== it.starred) { ex.read = it.read; ex.starred = it.starred; touched.add(it.feedId); }
+        let changed = false;
+        for (const k of ['read', 'starred', 'title', 'content', 'link', 'author']) if (ex[k] !== it[k]) { ex[k] = it[k]; changed = true; }
+        if (changed) touched.add(it.feedId);
         continue;
       }
       (store.items[it.feedId] ||= []).push(it);
