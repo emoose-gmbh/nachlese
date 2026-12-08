@@ -136,3 +136,18 @@ syncOnline();
 if ('serviceWorker' in navigator && location.protocol === 'https:') {
   navigator.serviceWorker.register('sw.js').catch(e => console.warn('Service Worker:', e));
 }
+
+// ---------- Aufklappmenüs auf dem Handy ----------
+// Die Knopfleiste lässt sich dort seitlich scrollen und würde ein Menü darin abschneiden.
+// Deshalb legen wir offene Menüs frei über die Seite, direkt unter ihren Knopf.
+for (const d of document.querySelectorAll('details.menu')) {
+  d.addEventListener('toggle', () => {
+    const body = d.querySelector('.menu-body');
+    if (!body) return;
+    if (!d.open || !MOBILE.matches) { body.style.cssText = ''; return; }
+    const r = d.querySelector('summary').getBoundingClientRect();
+    const w = Math.min(body.offsetWidth || 260, window.innerWidth - 16);
+    const left = Math.max(8, Math.min(r.right - w, window.innerWidth - w - 8));
+    body.style.cssText = `position:fixed;top:${Math.round(r.bottom + 6)}px;left:${Math.round(left)}px;right:auto;max-height:${Math.round(window.innerHeight - r.bottom - 24)}px;overflow-y:auto;z-index:70`;
+  });
+}
