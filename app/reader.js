@@ -1369,6 +1369,13 @@ async function init() {
     const v = JSON.parse(localStorage.getItem('nachlese-view') || 'null');
     if (v && (v.type === 'all' || v.type === 'starred' || (v.type === 'feed' && state.feedMap.has(v.id)) || (v.type === 'folder' && state.feeds.some(f => f.folder === v.id)))) state.view = v;
   } catch {}
+  // Beim Start immer „Ungelesen“, sobald es in der Ansicht etwas Ungelesenes gibt.
+  refreshHidden();
+  if (state.prefs.filter !== 'unread' && [...state.items.values()].some(it => !it.read && inView(it) && !state.hidden.has(it))) {
+    state.prefs.filter = 'unread';
+    savePrefs();
+    syncToolbar();
+  }
   renderSidebar();
   rebuild();
   handleHash();

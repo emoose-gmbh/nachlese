@@ -6,4 +6,4 @@ const NL_CONFIG = {
 };
 
 // Versionsnummer der App (steht in den Einstellungen); bei jeder Änderung zusammen mit VERSION in sw.js hochzählen.
-const NL_VERSION = 7;
+const NL_VERSION = 8;
