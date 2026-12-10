@@ -407,6 +407,10 @@ function renderMore() {
     end.textContent = state.rendered >= state.list.length
       ? (state.list.length === 1 ? 'Das ist der einzige Artikel hier.' : `Das waren alle ${state.list.length} Artikel.`)
       : 'Weitere Artikel werden geladen …';
+    // Freiraum unter dem letzten Artikel, damit auch die letzten Artikel oben aus dem Bild gescrollt
+    // und so als gelesen markiert werden können (wie beim Google Reader).
+    const done = state.rendered >= state.list.length;
+    end.style.minHeight = done && state.settings.markOnScroll ? entries.clientHeight + 'px' : '';
     if (state.rendered >= state.list.length && state.hiddenInView) {
       end.append(el('span', { class: 'hid', text: `${state.hiddenInView} weitere ${state.hiddenInView === 1 ? 'ist' : 'sind'} ausgeblendet (Filter oder doppelt).` }));
     }
@@ -778,7 +782,7 @@ entries.addEventListener('scroll', () => {
         const r = state.els.get(it._k)?.getBoundingClientRect();
         if (!r) continue;
         if (r.top >= edge) break;
-        if (r.bottom <= edge && !it.read && !state.keepUnread.has(it._k)) toMark.push(it);
+        if (r.bottom <= edge + 2 && !it.read && !state.keepUnread.has(it._k)) toMark.push(it);
       }
       if (toMark.length) setFlags(toMark, { read: true });
       return;
