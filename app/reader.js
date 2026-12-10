@@ -1286,7 +1286,10 @@ Backend.onChange((changes, area) => {
   let fresh = 0;
   if (freshItems.length) { refreshHidden(); fresh = freshItems.filter(it => !state.hidden.has(it)).length; }
   if (fresh) {
-    if (!state.list.length || (state.current === -1 && entries.scrollTop < 5)) rebuild();
+    // Direkt anzeigen, wenn man ganz oben steht oder hier schon alles gelesen hat (nichts geht verloren).
+    // Nur wenn man gerade mitten im Lesen ist, erscheint stattdessen der Hinweis „↑ neue Artikel“.
+    const allRead = !state.list.some(it => !it.read);
+    if (!state.list.length || allRead || (state.current === -1 && entries.scrollTop < 5)) rebuild();
     else {
       state.pendingNew += fresh;
       const nb = $('#newbar');
