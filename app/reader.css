@@ -97,6 +97,8 @@ main { flex: 1; display: flex; flex-direction: column; min-width: 0; }
 .tabs button:hover { background: none; color: var(--text); }
 .tabs button.on { background: var(--bg); color: var(--text); font-weight: 500; box-shadow: 0 1px 2px rgba(0,0,0,.08); }
 .tabs[hidden] { display: none; }
+.tab-n { margin-left: 6px; font-size: 12px; font-variant-numeric: tabular-nums; color: var(--accent); font-weight: 600; }
+.tab-n[hidden] { display: none; }
 .seg { display: flex; gap: 2px; margin-left: 6px; padding-left: 8px; border-left: 1px solid var(--line); }
 .seg button.on { color: var(--text); background: var(--active); }
 #btn-sort.old .i { transform: scaleY(-1); }

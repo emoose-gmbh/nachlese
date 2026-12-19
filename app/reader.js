@@ -285,6 +285,17 @@ function renderSidebar() {
     li.classList.toggle('unread', type === 'all' && n > 0);
   }
   document.title = total ? `Nachlese (${total})` : 'Nachlese';
+  // Ungelesene in der aktuellen Ansicht, direkt am Knopf „Ungelesen“ (auf dem Handy ist die Seitenleiste ja versteckt).
+  const v0 = state.view;
+  let inThis = 0;
+  if (v0.type === 'all') inThis = total;
+  else if (v0.type === 'feed') inThis = counts.get(v0.id) || 0;
+  else for (const it of state.items.values()) if (!it.read && !state.hidden.has(it) && inView(it)) inThis++;
+  const un = $('#unread-n');
+  un.textContent = countLabel(inThis);
+  un.hidden = !inThis;
+  // Zahl auf dem App-Symbol (Android, Computer; iPhone nur mit erlaubten Mitteilungen).
+  try { if (navigator.setAppBadge) (total ? navigator.setAppBadge(total) : navigator.clearAppBadge()).catch(() => {}); } catch {}
 
   const folders = new Map();
   const loose = [];
